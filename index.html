@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rishav Kumar Portfolio</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #fff;
+        }
+        
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            background: white;
+            page-break-after: always;
+            position: relative;
+        }
+        
+        /* Cover Page */
+        .cover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px;
+        }
+        
+        .cover h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 64px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .cover .subtitle {
+            font-size: 24px;
+            font-weight: 300;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+        }
+        
+        .cover .tagline {
+            font-size: 18px;
+            max-width: 600px;
+            margin-bottom: 50px;
+            line-height: 1.8;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 50px;
+            width: 100%;
+            max-width: 800px;
+        }
+        
+        .service-box {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        .service-box h3 {
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+        
+        .service-box p {
+            font-size: 12px;
+            font-weight: 300;
+        }
+        
+        /* About Page */
+        .about {
+            padding: 60px;
+        }
+        
+        .about h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            color: #667eea;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 15px;
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+        
+        .expertise {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .expertise h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+        
+        .expertise ul {
+            list-style: none;
+        }
+        
+        .expertise li {
+            padding: 10px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .expertise li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        /* Client Showcase */
+        .clients {
+            padding: 60px;
+        }
+        
+        .clients h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            color: #667eea;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .client-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .client-card {
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .client-header {
+            padding: 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .client-header h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .client-header .url {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+        
+        .client-body {
+            padding: 25px;
+        }
+        
+        .client-body p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .achievements {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+        
+        .achievements h4 {
+            font-size: 14px;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .achievements ul {
+            list-style: none;
+            font-size: 12px;
+        }
+        
+        .achievements li {
+            padding: 5px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .achievements li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+        }
+        
+        /* Process Page */
+        .process {
+            padding: 60px;
+            background: linear-gradient(to bottom, #f8f9fa 0%, #fff 100%);
+        }
+        
+        .process h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            color: #667eea;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+        
+        .step {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            position: relative;
+        }
+        
+        .step-number {
+            position: absolute;
+            top: -15px;
+            left: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .step h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 20px;
+            margin-top: 10px;
+        }
+        
+        /* Contact Page */
+        .contact {
+            padding: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .contact h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            margin-bottom: 30px;
+        }
+        
+        .contact-info {
+            font-size: 20px;
+            margin: 20px 0;
+        }
+        
+        .cta {
+            background: white;
+            color: #667eea;
+            padding: 20px 50px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-top: 40px;
+            font-weight: 600;
+            font-size: 18px;
+            text-decoration: none;
+        }
+        
+        @media print {
+            .page {
+                margin: 0;
+                page-break-after: always;
+            }
+            
+            body {
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cover Page -->
+    <div class="page cover">
+        <h1>RISHAV KUMAR</h1>
+        <div class="subtitle">WEBSITE DESIGNER & MARKETING SPECIALIST</div>
+        <div class="tagline">
+            Transforming brands through exceptional web design, strategic marketing, and data-driven sales solutions. 
+            Your complete digital growth partner.
+        </div>
+        
+        <div class="services-grid">
+            <div class="service-box">
+                <h3>🎨 Web Design</h3>
+                <p>Beautiful, responsive websites that convert</p>
+            </div>
+            <div class="service-box">
+                <h3>📈 Marketing</h3>
+                <p>Strategic campaigns that drive results</p>
+            </div>
+            <div class="service-box">
+                <h3>💼 Sales Growth</h3>
+                <p>Revenue optimization & conversion</p>
+            </div>
+            <div class="service-box">
+                <h3>🎯 Brand Strategy</h3>
+                <p>Positioning & market presence</p>
+            </div>
+            <div class="service-box">
+                <h3>📊 Analytics</h3>
+                <p>Data-driven decision making</p>
+            </div>
+            <div class="service-box">
+                <h3>🚀 Full Package</h3>
+                <p>Comprehensive growth solutions</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Page -->
+    <div class="page about">
+        <h2>About Rishav Kumar</h2>
+        <p style="font-size: 16px; color: #666; margin-bottom: 30px;">
+            As a versatile website designer and marketing professional, I specialize in creating holistic digital solutions 
+            that drive business growth. From concept to conversion, I handle every aspect of your brand's online presence.
+        </p>
+        
+        <div class="about-content">
+            <div class="expertise">
+                <h3>Design Expertise</h3>
+                <ul>
+                    <li>E-commerce Platform Development</li>
+                    <li>Fashion & Lifestyle Websites</li>
+                    <li>Sportswear & Athletic Brands</li>
+                    <li>Premium Product Showcases</li>
+                    <li>Mobile-First Responsive Design</li>
+                    <li>UI/UX Optimization</li>
+                </ul>
+            </div>
+            
+            <div class="expertise">
+                <h3>Marketing & Sales</h3>
+                <ul>
+                    <li>Digital Marketing Strategy</li>
+                    <li>SEO & Content Optimization</li>
+                    <li>Conversion Rate Optimization</li>
+                    <li>Social Media Marketing</li>
+                    <li>Email Marketing Campaigns</li>
+                    <li>Sales Funnel Development</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div style="margin-top: 50px; padding: 30px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 15px; color: white;">
+            <h3 style="font-size: 24px; margin-bottom: 15px;">The Complete Package</h3>
+            <p style="font-size: 16px;">
+                I don't just build websites – I create comprehensive digital ecosystems that include strategic marketing, 
+                sales optimization, and ongoing advisory services to ensure your brand's continued success.
+            </p>
+        </div>
+    </div>
+
+    <!-- Clients Page 1 -->
+    <div class="page clients">
+        <h2>Brands I've Worked With</h2>
+        
+        <div class="client-grid">
+            <div class="client-card">
+                <div class="client-header">
+                    <h3>Bianca Jeswant</h3>
+                    <div class="url">biancajeswant.com</div>
+                </div>
+                <div class="client-body">
+                    <p><strong>Industry:</strong> Fashion & Apparel</p>
+                    <p>Premium made-to-order clothing brand specializing in elegant women's and men's fashion with custom sizing options.</p>
+                    <div class="achievements">
+                        <h4>Services Delivered:</h4>
+                        <ul>
+                            <li>E-commerce website design & development</li>
+                            <li>Product showcase optimization</li>
+                            <li>Custom size guide integration</li>
+                            <li>Marketing strategy & implementation</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="client-card">
+                <div class="client-header">
+                    <h3>Hyve Sports</h3>
+                    <div class="url">hyvesports.com</div>
+                </div>
+                <div class="client-body">
+                    <p><strong>Industry:</strong> Sports Apparel & Customization</p>
+                    <p>Leading custom sports jersey and activewear brand with 3D design tools and full customization capabilities.</p>
+                    <div class="achievements">
+                        <h4>Services Delivered:</h4>
+                        <ul>
+                            <li>Complex product catalog management</li>
+                            <li>3D customization interface</li>
+                            <li>Multi-sport category organization</li>
+                            <li>Bulk order system implementation</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="client-card">
+                <div class="client-header">
+                    <h3>HIE Labs</h3>
+                    <div class="url">thehielabs.com</div>
+                </div>
+                <div class="client-body">
+                    <p><strong>Industry:</strong> Performance Underwear</p>
+                    <p>Innovative men's underwear brand featuring patented BallinTech technology and Coolism fabric for superior comfort.</p>
+                    <div class="achievements">
+                        <h4>Services Delivered:</h4>
+                        <ul>
+                            <li>Modern e-commerce design</li>
+                            <li>Product feature highlighting</li>
+                            <li>Video content integration</li>
+                            <li>Conversion-focused layout</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="client-card">
+                <div class="client-header">
+                    <h3>Man Of God</h3>
+                    <div class="url">manofgod.in</div>
+                </div>
+                <div class="client-body">
+                    <p><strong>Industry:</strong> Purpose-Wear Fashion</p>
+                    <p>Premium men's apparel brand focused on faith-inspired, purpose-driven streetwear with bold graphic designs.</p>
+                    <div class="achievements">
+                        <h4>Services Delivered:</h4>
+                        <ul>
+                            <li>Brand identity web expression</li>
+                            <li>Collection-based navigation</li>
+                            <li>Lifestyle imagery integration</li>
+                            <li>Premium product presentation</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Clients Page 2 -->
+    <div class="page clients">
+        <h2>More Success Stories</h2>
+        
+        <div class="client-grid">
+            <div class="client-card">
+                <div class="client-header">
+                    <h3>Chkokko</h3>
+                    <div class="url">chkokko.com</div>
+                </div>
+                <div class="client-body">
+                    <p><strong>Industry:</strong> Sportswear & Fitness Fashion</p>
+                    <p>Leading athleisure brand offering high-performance sportswear for men and women with advanced fabric technology.</p>
+                    <div class="achievements">
+                        <h4>Services Delivered:</h4>
+                        <ul>
+                            <li>Comprehensive catalog redesign</li>
+                            <li>Gender-specific collections</li>
+                            <li>Advanced filtering & search</li>
+                            <li>Sales campaign integration</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="client-card">
+                <div class="client-header">
+                    <h3>Blackford</h3>
+                    <div class="url">blackfordonline.in</div>
+                </div>
+                <div class="client-body">
+                    <p><strong>Industry:</strong> Premium Leather Goods</p>
+                    <p>High-performance leather accessories brand specializing in wallets, bags, belts, and footwear since 2018.</p>
+                    <div class="achievements">
+                        <h4>Services Delivered:</h4>
+                        <ul>
+                            <li>Luxury brand website design</li>
+                            <li>Product photography showcase</li>
+                            <li>International market setup</li>
+                            <li>Premium user experience</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div style="margin-top: 50px; padding: 30px; background: #f8f9fa; border-radius: 15px; border-left: 4px solid #667eea;">
+            <h3 style="color: #667eea; font-size: 24px; margin-bottom: 15px;">Diverse Industry Experience</h3>
+            <p style="font-size: 16px; color: #666;">
+                From fashion to fitness, luxury goods to sportswear, I've successfully helped brands across multiple 
+                industries establish strong online presences and achieve measurable growth through strategic design 
+                and marketing initiatives.
+            </p>
+        </div>
+    </div>
+
+    <!-- Process Page -->
+    <div class="page process">
+        <h2>My Process</h2>
+        
+        <div class="process-steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Discovery & Strategy</h3>
+                <p>Deep dive into your brand, target audience, competitors, and business goals to create a comprehensive digital strategy.</p>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Design & Development</h3>
+                <p>Create stunning, user-friendly websites optimized for conversions with modern design principles and best practices.</p>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Marketing Implementation</h3>
+                <p>Launch strategic marketing campaigns across channels to drive traffic, engagement, and sales growth.</p>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">4</div>
+                <h3>Sales Optimization</h3>
+                <p>Implement proven tactics to increase conversion rates, average order value, and customer lifetime value.</p>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">5</div>
+                <h3>Analytics & Insights</h3>
+                <p>Track performance metrics, analyze data, and provide actionable insights for continuous improvement.</p>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">6</div>
+                <h3>Ongoing Advisory</h3>
+                <p>Provide strategic guidance, support, and recommendations to ensure sustained growth and success.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Page -->
+    <div class="page contact">
+        <h2>Let's Work Together</h2>
+        <p style="font-size: 18px; max-width: 700px; margin: 30px auto;">
+            Ready to transform your brand's online presence? Whether you need a stunning new website, 
+            strategic marketing, or comprehensive growth solutions, I'm here to help.
+        </p>
+        
+        <div class="contact-info">
+            <p><strong>Rishav Kumar</strong></p>
+            <p>Website Designer & Marketing Specialist</p>
+            <p style="font-size: 22px; margin-top: 20px;">
+                📧 <a href="mailto:rtyrishav10@gmail.com" style="color: white; text-decoration: none; border-bottom: 2px solid white;">rtyrishav10@gmail.com</a>
+            </p>
+        </div>
+        
+        <div style="margin-top: 60px; background: rgba(255,255,255,0.15); backdrop-filter: blur(10px); padding: 40px; border-radius: 20px; max-width: 600px; margin: 60px auto;">
+            <h3 style="font-size: 24px; margin-bottom: 20px;">What You Get:</h3>
+            <ul style="list-style: none; font-size: 16px; text-align: left;">
+                <li style="padding: 10px 0;">✓ Professional Website Design & Development</li>
+                <li style="padding: 10px 0;">✓ Strategic Marketing Campaigns</li>
+                <li style="padding: 10px 0;">✓ Sales Growth & Optimization</li>
+                <li style="padding: 10px 0;">✓ Ongoing Advisory & Support</li>
+                <li style="padding: 10px 0;">✓ Complete Brand Digital Package</li>
+            </ul>
+        </div>
+        
+        <p style="font-size: 16px; margin-top: 50px; opacity: 0.9;">
+            "Building digital success stories, one brand at a time."
+        </p>
+    </div>
+</body>
+</html>
